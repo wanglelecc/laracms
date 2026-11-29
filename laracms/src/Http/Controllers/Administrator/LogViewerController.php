@@ -32,6 +32,14 @@ class LogViewerController extends Controller
 
     public function __construct ()
     {
+        $this->middleware(function ($request, $next) {
+            if (! optional(auth()->user())->can('manage_develop')) {
+                abort(403);
+            }
+
+            return $next($request);
+        });
+
         $this->request = app('request');
         static::$activeNavId = 'develop';
     }
